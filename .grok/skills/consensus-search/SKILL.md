@@ -9,7 +9,7 @@ author: terry2010
 
 Verify facts across multiple independent search engines before trusting them.
 
-This skill pairs with the `free-search` MCP server (25 keyless engines, `engine:"all"` fan-out, no API key). It also works with any multi-source search setup.
+This skill pairs with the `free-search` MCP server (25 keyless engines, `engine:"all"` fan-out, no API key) — configure it per https://github.com/terry2010/cursor-free-search (`npx -y @free-search/mcp` stdio). It also works with any multi-source search setup.
 
 ## When to use
 
@@ -26,7 +26,7 @@ This skill pairs with the `free-search` MCP server (25 keyless engines, `engine:
 ## Grok Build workflow
 
 - Use Plan Mode first when the research outcome will drive code changes.
-- Default to single-engine `search` (failure-aware fallback already handles errors). Reserve `engine:"all"` fan-out for correctness-critical queries — it fires every engine at once and is noticeably slower.
+- Default to single-engine `free_search` (failure-aware fallback already handles errors). Reserve `engine:"all"` fan-out for correctness-critical queries — it fires every engine at once and is noticeably slower.
 - If results look thin, run `free_search_test` (probe) — engines get rate-limited or bot-walled routinely, and the probe shows which ones and why.
 - For the final answer, `free_fetch` the top candidate pages and read real content — snippets are lossy.
 
