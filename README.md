@@ -253,6 +253,7 @@ Early ecosystem links worth watching:
 | [parallelagents.live](https://parallelagents.live/) | Unofficial "arena" style demo around parallel agents. Treat as inspiration, not documentation. |
 | [yuuichieguchi/Calyx](https://github.com/yuuichieguchi/Calyx) | Community, MIT. Native macOS terminal built on libghostty that runs Grok Build alongside other coding agents in parallel panes and routes the tool calls of always-approve Grok sessions into one approval inbox, with live status and in-terminal diff review. |
 | [agentguard](https://github.com/tainguyen091994/agentguard) | Community, Apache-2.0. Scans agent extensions before you install them: `.grok/skills`, hooks, plugin manifests and MCP server configs. Flags prompt injection, credential exfiltration, unpinned sources and insecure transport. Rules are plain YAML, and it runs as a CLI or a GitHub Action. Two rules check Claude Code and Grok Build hook variables against each other, so a shared plugin does not silently break on one platform. |
+| [ContextStream](https://contextstream.io) | Commercial. Shared project context for Cursor, Claude Code, Codex, and Grok. Remote MCP: `https://mcp.contextstream.io/mcp`. Public MIT MCP server: [contextstream/mcp-server](https://github.com/contextstream/mcp-server). |
 
 Submit more via PR. Include a one-line description, license, and whether it is official, community, experimental, or commercial.
 
