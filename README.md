@@ -309,4 +309,105 @@ Early ecosystem links worth watching:
 | [terry2010/cursor-free-search](https://github.com/terry2010/cursor-free-search) | Community (MIT). Zero-config web search plugin for Grok Build: 25 keyless engines with failure-aware fallback, consensus fan-out, page fetch, and live health probes — no API key. Ships `.cursor-plugin` manifest, `.mcp.json` stdio server, and a `consensus-search` skill. |
 | [SuperGrok Mac](https://supergrokmac.com) | Community, freeware (closed source, notarized). Native macOS desk for the Grok coding agent: real project folders, a real shell with approval gates on every command, restorable sessions, ⌘K palette. Needs macOS 14+ on Apple Silicon plus your own SuperGrok subscription or xAI API key. Not affiliated with xAI. |
 | [nika-open/nika-plugins](https://github.com/nika-open/nika-plugins) | Community, Apache-2.0. Nika — intent-as-code for AI workflows: author a reviewable DAG in YAML, audit cost/permits before running, keep tamper-evident traces after. Grok Build reads the kit natively (one `grok plugin marketplace add nika-open/nika-plugins` installs skills, slash commands, subagents, hooks and a read-only MCP oracle; maker-verified on grok 0.2.117 — community reported, pre-2.0 CLI). Formerly supernovae-st/nika-agents. |
-| [AgentPort](https://agentport.johnstech.in/) | Commercial, with a free tier. Runs Grok Build and Google Antigravity on your own machine. |
+| [AgentPort](https://agentport.johnstech.in/) | Commercial, with a free tier. Runs Grok Build and Google Antigravity on your own machine or VPS in Docker, and lets you chat with them from any browser, including your phone. Each machine gets its own Cloudflare Tunnel address, so there are no open ports or SSH to set up. Useful if you want long Grok Build runs to keep going after you close your laptop. |
+| [yuuichieguchi/Calyx](https://github.com/yuuichieguchi/Calyx) | Community, MIT. Native macOS terminal built on libghostty that runs Grok Build alongside other coding agents in parallel panes and routes the tool calls of always-approve Grok sessions into one approval inbox, with live status and in-terminal diff review. |
+| [agentguard](https://github.com/tainguyen091994/agentguard) | Community, Apache-2.0. Scans agent extensions before you install them: `.grok/skills`, hooks, plugin manifests and MCP server configs. Flags prompt injection, credential exfiltration, unpinned sources and insecure transport. Rules are plain YAML, and it runs as a CLI or a GitHub Action. Two rules check Claude Code and Grok Build hook variables against each other, so a shared plugin does not silently break on one platform. |
+| [ContextStream](https://contextstream.io) | Commercial. Shared project context for Cursor, Claude Code, Codex, and Grok. Remote MCP: `https://mcp.contextstream.io/mcp`. Public MIT MCP server: [contextstream/mcp-server](https://github.com/contextstream/mcp-server). |
+| [Campfire SMS](https://campfiresms.com/) | **Commercial** (free tier: 40 messages; MIT-licensed [connector source](https://github.com/campfiresms/campfire-mcp)). Two-way SMS MCP server: `npx -y @campfiresms/setup YOUR_INSTALLATION_CODE` (a one-time code generated in your Campfire SMS account) registers it with the Grok Build CLI, so a long-running Grok Build session can text you when it finishes or is blocked and read your SMS reply. Useful for walking away from Plan Mode or subagent runs without watching the terminal. |
+| [wjgoarxiv/litgrok](https://github.com/wjgoarxiv/litgrok) | Community, MIT. Adds lit to Grok Build so a request is planned, built with tests and recorded checks, reviewed, and closed with a handoff note. Install: `npm exec --yes --package @litfamily/litgrok@latest -- litgrok install`. |
+| [carlomanuali/buzz-plugin-grok](https://github.com/carlomanuali/buzz-plugin-grok) | Community, Apache-2.0. A [Buzz](https://buzz.xyz) desktop plugin that runs Grok as a chat agent through `grok agent stdio` (ACP): mention it in a thread and it answers there, with Buzz tools and optional Composio apps. Sessions get a tool allowlist with no shell or file tools, run under `--sandbox strict`, and are read-only by default. Checked with grok 1.0.92. |
+
+Submit via PR only if the project meets the [acceptance criteria](CONTRIBUTING.md#community-project-acceptance-criteria): development utility, public code or demo, activity in the last 90 days, verified integration. Include a one-line description, license, and whether it is official, community, experimental, or commercial. The list is curated; meeting the criteria does not guarantee acceptance.
+
+## Community Skills
+
+To add a skill, open a PR with:
+
+- `.grok/skills/<skill-name>/SKILL.md`;
+- frontmatter: `name`, `description`, `version`, `author`;
+- a narrow trigger description;
+- examples of when to use it;
+- safety notes if it runs tools, scripts, hooks, network calls, or shell commands.
+
+Good community skill categories:
+
+- database migration reviewer;
+- Playwright QA;
+- React Native;
+- Rust systems programming;
+- data science notebooks;
+- deployment readiness;
+- docs drift detection;
+- issue triage;
+- release automation;
+- incident postmortems.
+
+## Tips & Tricks
+
+Use Plan Mode first for ambiguous work:
+
+```text
+Start in Plan Mode. Inspect the repo, identify the risky files, propose the smallest shippable plan, and wait for approval before edits.
+```
+
+Use subagents for independent questions:
+
+```text
+Split this investigation into parallel tracks: backend errors, database queries, frontend regressions, and deployment changes. Summarize evidence before proposing a fix.
+```
+
+Use headless mode for repeatable checks:
+
+```bash
+grok -p "Review this diff for regressions and missing tests" --output-format json
+```
+
+Use `grok inspect` after changing config:
+
+```bash
+grok inspect
+```
+
+Use `AGENTS.md` as the repo contract:
+
+```text
+Read AGENTS.md first. Follow the test commands exactly. Do not introduce new frameworks unless the plan explains why.
+```
+
+## Comparison
+
+| Tool | Sweet spot | Strengths | Tradeoffs |
+| --- | --- | --- | --- |
+| **Grok Build** | Terminal-first agent orchestration | Plan approval, subagents + agent messaging, workflows, skills/plugins/hooks, built-in marketplace, AGENTS.md + Claude Code compatibility (`/import-claude`), headless + ACP, third-party models, open-source harness. | Smaller ecosystem than Claude Code; sign-in via account or API key with plan-metered usage; conventions still evolving after TUI 2.0 (2026-11-30). |
+| **Claude Code** | Mature terminal agent for deep codebase work | Strong coding model, established skills/hooks/plugins/MCP ecosystem, widely adopted workflows. | Usage limits/cost can bite, vendor-specific conventions, parallel workflows depend on setup. |
+| **Codex CLI** | OpenAI terminal agent with ChatGPT sign-in | Local repo loop, `codex exec` for CI, skills/plugins, subagents, MCP, `/permissions` sandbox, dedicated `/review`. | Sign-in centered on ChatGPT accounts; extension ecosystem younger than Claude Code. |
+| **OpenCode** | Open-source terminal agent, BYO provider | OSS; official Grok subscription sign-in via `/connect` (xAI OAuth, incl. headless/remote); simple install. | Provider connections managed by you; smaller curated ecosystem. |
+| **Aider** | Open-source git-native pair programming | OSS, model-flexible, repo map, excellent git workflow, lint/test loop, scriptable. | Less "agent platform" out of the box, no native marketplace/subagent TUI experience like newer tools. |
+
+Cursor is no longer a separate competitor: it became the Grok Build desktop app on 2026-11-30 ([official announcement](https://grok.com/news/cursor-is-now-grok-build)). Comparison checked 2026-12-18 against official pages; ecosystems evolve fast.
+
+The short version:
+
+- Choose **Grok Build** (TUI) when you want terminal-native multi-agent workflows, reusable skills, and the built-in marketplace.
+- Choose **Claude Code** when you want the most battle-tested terminal coding agent ecosystem.
+- Choose **Codex CLI** when your team already works in the ChatGPT ecosystem.
+- Choose **OpenCode** when you want an open-source agent that accepts your Grok subscription.
+- Choose **Aider** when you want open-source, git-first, BYO-model coding assistance.
+
+## Contributing
+
+PRs are welcome. High-signal contributions:
+
+- official xAI links;
+- working `.grok/skills`;
+- AGENTS.md patterns that improved real projects;
+- hook examples with clear safety notes;
+- early community repos with working code;
+- screenshots, demos, and measured comparisons.
+
+Before opening a PR:
+
+1. Read [`CONTRIBUTING.md`](CONTRIBUTING.md).
+2. Verify links.
+3. Mark sources as official or community.
+4. Keep claims accurate.
