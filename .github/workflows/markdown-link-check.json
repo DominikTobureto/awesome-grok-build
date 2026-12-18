@@ -5,6 +5,27 @@
     },
     {
       "pattern": "^https://x\\.ai/"
+    },
+    {
+      "pattern": "^https://grok\\.com/"
+    },
+    {
+      "pattern": "^https://docs\\.grok\\.com/"
+    },
+    {
+      "pattern": "^https://buzz\\.xyz"
+    },
+    {
+      "pattern": "^https://developers\\.openai\\.com/"
+    },
+    {
+      "pattern": "^https://learn\\.chatgpt\\.com/"
+    },
+    {
+      "pattern": "^https://arstechnica\\.com/"
+    },
+    {
+      "pattern": "^https://www\\.reddit\\.com/"
     }
   ],
   "retryOn429": true,

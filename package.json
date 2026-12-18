@@ -1,8 +1,9 @@
 {
   "name": "awesome-grok-build",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "description": "Community starter kit and skill library for xAI Grok Build CLI",
   "private": true,
+  "type": "module",
   "license": "MIT",
   "author": "awesome-grok-build",
   "repository": {

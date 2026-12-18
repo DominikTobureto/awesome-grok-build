@@ -15,20 +15,22 @@ AGENTS.md
 
 From your project root:
 
+Run the steps below in the same shell session (they reuse the temporary directory variable); step 3 ends with cleanup.
+
 ```bash
-rm -rf /tmp/awesome-grok-build
-git clone --depth 1 https://github.com/DominikTobureto/awesome-grok-build.git /tmp/awesome-grok-build
+TMP_DIR="$(mktemp -d)"
+git clone --depth 1 https://github.com/DominikTobureto/awesome-grok-build.git "$TMP_DIR"
 mkdir -p .grok
-cp -R /tmp/awesome-grok-build/.grok/skills .grok/
+cp -R "$TMP_DIR/.grok/skills" .grok/
 ```
 
 Windows PowerShell:
 
 ```powershell
-Remove-Item -Recurse -Force "$env:TEMP\awesome-grok-build" -ErrorAction SilentlyContinue
-git clone --depth 1 https://github.com/DominikTobureto/awesome-grok-build.git "$env:TEMP\awesome-grok-build"
+$TmpDir = Join-Path $env:TEMP "awesome-grok-build-$(Get-Random)"
+git clone --depth 1 https://github.com/DominikTobureto/awesome-grok-build.git $TmpDir
 New-Item -ItemType Directory -Force .grok
-Copy-Item -Recurse -Force "$env:TEMP\awesome-grok-build\.grok\skills" ".grok\"
+Copy-Item -Recurse -Force "$TmpDir\.grok\skills" ".grok\"
 ```
 
 ## 2. Add AGENTS.md
@@ -48,7 +50,7 @@ Choose the closest template:
 Example:
 
 ```bash
-cp /tmp/awesome-grok-build/templates/AGENTS.fullstack.md AGENTS.md
+cp "$TMP_DIR/templates/AGENTS.fullstack.md" AGENTS.md
 ```
 
 Edit the copied file so it matches your actual commands, stack, and constraints.
@@ -58,15 +60,23 @@ Edit the copied file so it matches your actual commands, stack, and constraints.
 Start with a safe default:
 
 ```bash
-cp /tmp/awesome-grok-build/templates/grokignore.default .grokignore
+cp "$TMP_DIR/templates/grokignore.default" .grokignore
 ```
 
 Use stack-specific defaults when appropriate:
 
 ```bash
-cp /tmp/awesome-grok-build/templates/grokignore.node .grokignore
-cp /tmp/awesome-grok-build/templates/grokignore.python .grokignore
+cp "$TMP_DIR/templates/grokignore.node" .grokignore
+cp "$TMP_DIR/templates/grokignore.python" .grokignore
 ```
+
+Clean up the temporary clone when done:
+
+```bash
+rm -rf "$TMP_DIR"
+```
+
+Windows PowerShell: `Remove-Item -Recurse -Force $TmpDir`
 
 Always ignore secrets, dependency directories, build outputs, logs, generated media, and local agent state.
 

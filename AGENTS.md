@@ -18,7 +18,7 @@ This repository is a community starter kit and skill pack for xAI Grok Build. Op
 
 For fast-moving Grok Build information:
 
-- Verify official facts against `https://x.ai/cli` or `https://docs.x.ai/build/`.
+- Verify official facts against `https://grok.com/product/build`, `https://docs.grok.com/build/`, or the dated changelog at `https://grok.com/product/build/changelog`.
 - Community projects must be linked to their source repo or public demo.
 - If a feature is reported by users but not in official docs, mark it as "community reported" or "experimental".
 - Include dates when describing launch timing or beta availability.
@@ -52,6 +52,10 @@ The repo currently ships these core skills:
 | `frontend-ux-engineer` | Product UI, accessibility, responsive states, visual QA. |
 | `nextjs-fullstack` | Next.js App Router, RSC, server actions, caching, auth. |
 | `hooksmith` | Safe Grok Build hook design and review. |
+| `consensus-search` | Cross-engine web search consensus for correctness-critical facts (community skill; pairs with the free-search MCP server). |
+| `database-migration-reviewer` | Migration risk review: destructive DDL, locking, compatibility, backfill/rollback, deploy ordering. |
+| `deploy-readiness` | Read-only pre-deployment checklist: CI, env/secret presence, migrations, health checks, rollback. |
+| `workflows-orchestration` | Grok Build Workflows design/review: decomposition, verification gates, agent budgets, run control. |
 
 When editing skills, keep them portable. They should work when copied into another repo's `.grok/skills/` directory.
 

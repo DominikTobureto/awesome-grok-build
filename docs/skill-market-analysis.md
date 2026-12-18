@@ -1,6 +1,6 @@
 # Skill Market Analysis
 
-Last reviewed: 2026-05-26
+Last reviewed: 2026-12-18
 
 ## Bottom Line
 
