@@ -262,7 +262,7 @@ Early ecosystem links worth watching:
 | [wjgoarxiv/litgrok](https://github.com/wjgoarxiv/litgrok) | Community, MIT. Adds lit to Grok Build so a request is planned, built with tests and recorded checks, reviewed, and closed with a handoff note. Install: `npm exec --yes --package @litfamily/litgrok@latest -- litgrok install`. |
 | [carlomanuali/buzz-plugin-grok](https://github.com/carlomanuali/buzz-plugin-grok) | Community, Apache-2.0. A [Buzz](https://buzz.xyz) desktop plugin that runs Grok as a chat agent through `grok agent stdio` (ACP): mention it in a thread and it answers there, with Buzz tools and optional Composio apps. Sessions get a tool allowlist with no shell or file tools, run under `--sandbox strict`, and are read-only by default. Checked with grok 1.0.92. |
 
-Submit more via PR. Include a one-line description, license, and whether it is official, community, experimental, or commercial.
+Submit via PR only if the project meets the [acceptance criteria](CONTRIBUTING.md#community-project-acceptance-criteria): development utility, public code or demo, activity in the last 90 days, verified integration. Include a one-line description, license, and whether it is official, community, experimental, or commercial. The list is curated; meeting the criteria does not guarantee acceptance.
 
 ## Community Skills
 

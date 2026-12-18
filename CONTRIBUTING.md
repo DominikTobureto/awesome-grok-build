@@ -33,6 +33,19 @@ Add it to `README.md` with:
 - status: official, community, experimental, or commercial;
 - why Grok Build users should care.
 
+## Community Project Acceptance Criteria
+
+Every Community Project PR is checked against all of the following:
+
+- **Development utility.** The project helps people build, review, run, secure, or observe software with Grok Build: wrappers, MCP servers, plugins, skills, safety and verification tooling. Games, demos, and entertainment projects are not accepted by default; ask the maintainer in an issue before submitting one.
+- **Public code or demo.** Link the source repo or a public demo. If any part is closed source, say so in the entry.
+- **Recent activity.** At least one commit, release, or documented update in the last 90 days. Abandoned projects are declined and may be removed from the list later.
+- **Verified integration.** Install or setup steps work on a recent Grok Build release; state the version you tested and the date.
+- **One project per PR**, submitted by the maker or with their permission, with a disclosure line.
+- **Honest labeling.** Status, license, and affiliation claims match reality. No affiliate or tracking links.
+
+The list is curated. Meeting the criteria does not guarantee acceptance; the maintainer may decline entries that do not fit the focus of the list.
+
 ## Adding a Skill
 
 Create:
