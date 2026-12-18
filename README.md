@@ -4,7 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 [![Skills Validated](https://img.shields.io/badge/skills-validated-brightgreen.svg)](.github/workflows/skill-validate.yml)
-[![Made with Grok Build](https://img.shields.io/badge/made%20with-Grok%20Build-black)](https://x.ai/cli)
+[![Made with Grok Build](https://img.shields.io/badge/made%20with-Grok%20Build-black)](https://grok.com/product/build)
 
 > A practical awesome list, starter kit, and skill library for xAI's Grok Build CLI.
 
@@ -20,10 +20,13 @@ Install Grok Build:
 
 ```bash
 # macOS / Linux / WSL
-curl -fsSL https://x.ai/cli/install.sh | bash
+curl -fsSL https://x.ai/cli/unified/install.sh | bash
 
 # Windows PowerShell
-irm https://x.ai/cli/install.ps1 | iex
+irm https://x.ai/cli/unified/install.ps1 | iex
+
+# Keep Grok Build up to date
+grok update
 ```
 
 Use this starter kit in a project:
@@ -76,16 +79,39 @@ Or install into a specific directory:
 bash install.sh /path/to/your-project
 ```
 
+Piped installs run non-interactively: skills are installed (existing versions are backed up to `.grok/skills-backup-<timestamp>/` first), and AGENTS.md/.grokignore are skipped unless you pass flags:
+
+```bash
+# bash: pick templates with flags
+curl -fsSL https://raw.githubusercontent.com/DominikTobureto/awesome-grok-build/main/install.sh | bash -s -- --agents=fullstack --ignore=default
+```
+
+```powershell
+# PowerShell (from a local clone)
+.\install.ps1 -Target C:\path\to\your-project -Agents fullstack -Ignore default
+```
+
+Flags: `--agents=fullstack|library|docs|security|skip`, `--ignore=default|node|python|skip`, `--skills-only`, `--core-only` (skips the consensus-search community skill). PowerShell equivalents: `-Agents`, `-Ignore`, `-SkillsOnly`, `-CoreOnly`.
+
+Or install as a Grok Build plugin — no file copying, skills load from the plugin:
+
+```bash
+grok plugin marketplace add DominikTobureto/awesome-grok-build
+grok plugin install awesome-grok-build --trust
+```
+
+`--trust` skips the confirmation prompt; review the plugin before trusting it. Manage it later with `grok plugin list`, `grok plugin update`, `grok plugin uninstall awesome-grok-build`. The `consensus-search` skill still needs its [free-search MCP server](https://github.com/terry2010/cursor-free-search) configured separately.
+
 Manual install (clone + copy):
 
 ```bash
-rm -rf /tmp/awesome-grok-build && git clone --depth 1 https://github.com/DominikTobureto/awesome-grok-build.git /tmp/awesome-grok-build && mkdir -p .grok && cp -R /tmp/awesome-grok-build/.grok/skills .grok/
+TMP_DIR="$(mktemp -d)" && git clone --depth 1 https://github.com/DominikTobureto/awesome-grok-build.git "$TMP_DIR" && mkdir -p .grok && cp -R "$TMP_DIR/.grok/skills" .grok/ && rm -rf "$TMP_DIR"
 ```
 
 Windows PowerShell:
 
 ```powershell
-Remove-Item -Recurse -Force "$env:TEMP\awesome-grok-build" -ErrorAction SilentlyContinue; git clone --depth 1 https://github.com/DominikTobureto/awesome-grok-build.git "$env:TEMP\awesome-grok-build"; New-Item -ItemType Directory -Force .grok; Copy-Item -Recurse -Force "$env:TEMP\awesome-grok-build\.grok\skills" ".grok\"
+$tmp = Join-Path $env:TEMP "awesome-grok-build-$(Get-Random)"; git clone --depth 1 https://github.com/DominikTobureto/awesome-grok-build.git $tmp; New-Item -ItemType Directory -Force .grok; Copy-Item -Recurse -Force "$tmp\.grok\skills" ".grok\"; Remove-Item -Recurse -Force $tmp
 ```
 
 ## Contents
@@ -94,7 +120,7 @@ Remove-Item -Recurse -Force "$env:TEMP\awesome-grok-build" -ErrorAction Silently
 - [Official Resources](#official-resources)
 - [What Grok Build Does](#what-grok-build-does)
 - [Setup Guide](#setup-guide)
-- [Ready-to-Use Skills 12+](#ready-to-use-skills-12)
+- [Ready-to-Use Skills 17](#ready-to-use-skills-17)
 - [Skills & Hooks](#skills--hooks)
 - [AGENTS.md Templates](#agentsmd-templates)
 - [Project Templates](#project-templates)
@@ -125,28 +151,35 @@ This repo is a reference set for configuring and extending Grok Build in real pr
 
 | Resource | Why it matters |
 | --- | --- |
-| [Introducing Grok Build](https://x.ai/news/grok-build-cli) | Launch post, availability, install command, Plan Mode, subagents, workflow positioning. |
-| [Grok Build product page](https://x.ai/cli) | Feature overview: skills, plugins, Q&A, subagents, headless mode, code review, git integration. |
-| [Getting Started](https://docs.x.ai/build/overview) | Install, auth, `grok`, headless `-p`, custom models, `grok inspect`, API model usage. |
-| [Skills, Plugins & Marketplaces](https://docs.x.ai/build/features/skills-plugins-marketplaces) | Discovery paths for `.grok/skills`, `.grok/plugins`, hooks, marketplace sources, AGENTS.md compatibility. |
-| [Modes and Commands](https://docs.x.ai/build/modes-and-commands) | Plan Mode, permission mode, core slash commands, skills as commands. |
-| [Headless & Scripting](https://docs.x.ai/build/cli/headless-scripting) | `grok -p`, JSON/streaming JSON output, `grok agent stdio`, ACP integrations. |
-| [Enterprise Deployments](https://docs.x.ai/build/enterprise) | Network requirements, managed config, policy controls, proxy support. |
+| [Introducing Grok Build](https://grok.com/news/grok-build-cli) | Launch post (2026-05-25), availability, install command, Plan Mode, subagents, workflow positioning. |
+| [Grok Build product page](https://grok.com/product/build) | Feature overview: skills, plugins, Q&A, subagents, headless mode, code review, git integration. |
+| [Getting Started](https://docs.grok.com/build/overview) | Install, auth (account or API key), `grok`, headless `-p`, custom models, `grok inspect`. |
+| [Skills, Plugins & Marketplaces](https://docs.grok.com/build/features/skills-plugins-marketplaces) | Discovery paths for `.grok/skills`, `.grok/plugins`, hooks, marketplace sources, AGENTS.md compatibility. |
+| [Modes and Commands](https://docs.grok.com/build/modes-and-commands) | Plan Mode, permission mode, core slash commands, skills as commands. |
+| [Headless & Scripting](https://docs.grok.com/build/cli/headless-scripting) | `grok -p`, JSON/streaming JSON output, `grok agent stdio`, ACP integrations. |
+| [Enterprise Deployments](https://docs.grok.com/build/enterprise) | Network requirements, managed config, policy controls, proxy support. |
+| [Changelog](https://grok.com/product/build/changelog) | Dated TUI release notes; the source of truth for version-specific claims. |
 
 ## What Grok Build Does
 
-Based on official xAI docs and launch pages, Grok Build is built around:
+Based on official docs (`docs.grok.com/build`) and announcements, checked 2026-12-18. Since 2026-11-30 Grok Build is one product family: the desktop app (formerly Cursor) and the terminal TUI. This repo focuses on the TUI and its extension system.
 
 - **Terminal-native TUI** for mouse-interactive coding sessions.
-- **Plan Mode** where write tools are blocked until a plan is approved.
-- **Subagents** for parallel investigation, testing, and implementation.
+- **Plan Mode** where write tools are blocked until a plan is approved; Ask, Auto, and Always-approve modes cycle with Shift+Tab.
+- **Subagents** for parallel investigation, testing, and implementation, with **agent-to-agent messaging** (TUI 2.0).
+- **Workflows**: orchestration scripts that split large tasks across many parallel agents, verify the work, and summarize results (2026-07-23).
 - **Skills** discovered from `.grok/skills/`, `~/.grok/skills/`, plugins, and configured paths.
-- **Plugins and marketplaces** that bundle skills, hooks, MCP servers, agents, and LSP servers.
-- **Hooks** that run scripts on tool/session lifecycle events after trust is granted.
+- **Plugins and marketplaces**: a built-in official marketplace (`/marketplace`, SHA-pinned installs) plus third-party sources via `grok plugin marketplace add` (2026-06-11).
+- **Hooks** that run command or HTTP scripts on tool/session lifecycle events after trust is granted; fail-open by default, `failClosed` opt-in.
+- **Sandbox profiles and permission modes** for filesystem/network boundaries.
+- **Dynamic memory** across sessions, an **Agent Dashboard** for many sessions, and `/goal` for long-running objectives.
+- **Third-party models** (Anthropic, Google, open-weight) alongside Grok models (TUI 2.0).
 - **AGENTS.md compatibility** for repo-scoped instructions.
-- **Claude Code compatibility** for existing Claude instruction, skill, plugin, MCP, and hook setups.
+- **Claude Code compatibility**: zero-config reading of Claude instruction/skill/plugin/MCP/hook setups, plus `/import-claude`, `/resume-claude`, `/resume-codex`.
 - **Headless mode** via `grok -p` for scripts, CI, bots, and automations.
 - **ACP support** via `grok agent stdio` for IDEs and custom agent orchestration.
+- **Remote Control**: steer a session running on your machine from the Grok Build mobile app.
+- **Open source**: the harness and TUI live at [xai-org/grok-build](https://github.com/xai-org/grok-build) (Apache-2.0, since 2026-07-15); local-first builds are possible.
 
 ## Setup Guide
 
@@ -161,7 +194,16 @@ It covers:
 - using Plan Mode before risky edits;
 - keeping hooks explicit and reviewable.
 
-## Ready-to-Use Skills 12+
+Focused guides:
+
+- [`docs/mcp-setup.md`](docs/mcp-setup.md) — MCP servers: stdio/remote examples, verification, failure modes.
+- [`docs/windows-guide.md`](docs/windows-guide.md) — Windows install, terminals, update/rollback.
+- [`docs/migration-from-claude-code.md`](docs/migration-from-claude-code.md) — `/import-claude`, compatibility, what transfers.
+- [`docs/headless-ci-recipes.md`](docs/headless-ci-recipes.md) — `grok -p` in CI, guardrails, a GitHub Actions pattern.
+- [`docs/privacy-hardening.md`](docs/privacy-hardening.md) — ignores, sandbox, permissions, hook trust, plugin pinning, `/privacy`.
+- [`docs/plans-and-limits.md`](docs/plans-and-limits.md) — plans, metering, and what is (not) documented.
+
+## Ready-to-Use Skills 17
 
 These are portable Grok Build skills you can copy into any project under `.grok/skills/`. Each skill includes YAML frontmatter (`name`, `description`, `version`, `author`), Plan Mode guidance, subagent/Arena-style workflows, human approval checkpoints, lint/test verification, and git hygiene.
 
@@ -180,6 +222,10 @@ These are portable Grok Build skills you can copy into any project under `.grok/
 | [`frontend-ux-engineer`](.grok/skills/frontend-ux-engineer/SKILL.md) | Product UI, accessibility, responsive layout, states, visual QA. | `Use frontend-ux-engineer. Build the actual workflow, not a landing page.` |
 | [`nextjs-fullstack`](.grok/skills/nextjs-fullstack/SKILL.md) | Next.js App Router, RSC, server actions, auth, caching, full-stack features. | `Use nextjs-fullstack. Plan server/client boundaries before edits.` |
 | [`hooksmith`](.grok/skills/hooksmith/SKILL.md) | Safe hooks for lint, tests, notifications, command guards, trust review. | `Use hooksmith. Design a read-only post-edit lint hook.` |
+| [`consensus-search`](.grok/skills/consensus-search/SKILL.md) | Cross-engine web search consensus for correctness-critical facts (community skill; pairs with the [free-search MCP server](https://github.com/terry2010/cursor-free-search)). | `Use consensus-search to verify this API signature across engines.` |
+| [`database-migration-reviewer`](.grok/skills/database-migration-reviewer/SKILL.md) | Migration risk review: destructive DDL, locking, old-code/new-schema compatibility, backfill/rollback, deploy ordering. | `Use database-migration-reviewer on this migration diff. Findings first, no edits.` |
+| [`deploy-readiness`](.grok/skills/deploy-readiness/SKILL.md) | Read-only pre-release checklist: CI on the exact SHA, env/secret presence, migrations, health checks, flags, rollback. | `Use deploy-readiness. Is this change safe to ship? Read-only checks.` |
+| [`workflows-orchestration`](.grok/skills/workflows-orchestration/SKILL.md) | Design and review Grok Build Workflows: decomposition, verification gates, agent budgets, run control. | `Use workflows-orchestration. Plan the decomposition before writing the workflow.` |
 
 The skills are written to be copied into other projects and adapted to local conventions.
 
@@ -253,7 +299,7 @@ Early ecosystem links worth watching:
 | [parallelagents.live](https://parallelagents.live/) | Unofficial "arena" style demo around parallel agents. Treat as inspiration, not documentation. |
 | [terry2010/cursor-free-search](https://github.com/terry2010/cursor-free-search) | Community (MIT). Zero-config web search plugin for Grok Build: 25 keyless engines with failure-aware fallback, consensus fan-out, page fetch, and live health probes — no API key. Ships `.cursor-plugin` manifest, `.mcp.json` stdio server, and a `consensus-search` skill. |
 | [SuperGrok Mac](https://supergrokmac.com) | Community, freeware (closed source, notarized). Native macOS desk for the Grok coding agent: real project folders, a real shell with approval gates on every command, restorable sessions, ⌘K palette. Needs macOS 14+ on Apple Silicon plus your own SuperGrok subscription or xAI API key. Not affiliated with xAI. |
-| [supernovae-st/nika-agents](https://github.com/supernovae-st/nika-agents) | Community. Nika — intent-as-code for AI workflows: author a reviewable DAG in YAML, audit cost/permits before running, keep tamper-evident traces after. Grok Build reads the kit natively (one `grok plugin marketplace add supernovae-st/nika-agents` installs skills, slash commands, subagents, hooks and a read-only MCP oracle — verified on grok 0.2.117). |
+| [nika-open/nika-plugins](https://github.com/nika-open/nika-plugins) | Community, Apache-2.0. Nika — intent-as-code for AI workflows: author a reviewable DAG in YAML, audit cost/permits before running, keep tamper-evident traces after. Grok Build reads the kit natively (one `grok plugin marketplace add nika-open/nika-plugins` installs skills, slash commands, subagents, hooks and a read-only MCP oracle; maker-verified on grok 0.2.117 — community reported, pre-2.0 CLI). Formerly supernovae-st/nika-agents. |
 | [AgentPort](https://agentport.johnstech.in/) | Commercial, with a free tier. Runs Grok Build and Google Antigravity on your own machine or VPS in Docker, and lets you chat with them from any browser, including your phone. Each machine gets its own Cloudflare Tunnel address, so there are no open ports or SSH to set up. Useful if you want long Grok Build runs to keep going after you close your laptop. |
 | [yuuichieguchi/Calyx](https://github.com/yuuichieguchi/Calyx) | Community, MIT. Native macOS terminal built on libghostty that runs Grok Build alongside other coding agents in parallel panes and routes the tool calls of always-approve Grok sessions into one approval inbox, with live status and in-terminal diff review. |
 | [agentguard](https://github.com/tainguyen091994/agentguard) | Community, Apache-2.0. Scans agent extensions before you install them: `.grok/skills`, hooks, plugin manifests and MCP server configs. Flags prompt injection, credential exfiltration, unpinned sources and insecure transport. Rules are plain YAML, and it runs as a CLI or a GitHub Action. Two rules check Claude Code and Grok Build hook variables against each other, so a shared plugin does not silently break on one platform. |
@@ -323,16 +369,20 @@ Read AGENTS.md first. Follow the test commands exactly. Do not introduce new fra
 
 | Tool | Sweet spot | Strengths | Tradeoffs |
 | --- | --- | --- | --- |
-| **Grok Build** | Terminal-first agent orchestration | Plan approval, subagents, skills/plugins/hooks, AGENTS.md compatibility, headless mode, ACP, xAI ecosystem. | Early beta, access gated by subscription, smaller ecosystem, docs and hook/plugin conventions still maturing. |
+| **Grok Build** | Terminal-first agent orchestration | Plan approval, subagents + agent messaging, workflows, skills/plugins/hooks, built-in marketplace, AGENTS.md + Claude Code compatibility (`/import-claude`), headless + ACP, third-party models, open-source harness. | Smaller ecosystem than Claude Code; sign-in via account or API key with plan-metered usage; conventions still evolving after TUI 2.0 (2026-11-30). |
 | **Claude Code** | Mature terminal agent for deep codebase work | Strong coding model, established skills/hooks/plugins/MCP ecosystem, widely adopted workflows. | Usage limits/cost can bite, vendor-specific conventions, parallel workflows depend on setup. |
-| **Cursor** | IDE-native agentic editing | Great editor UX, codebase index, background agents, rules, model choice, strong adoption. | Less terminal-native, remote background agents may affect data policies, can be noisy in large repos without rules. |
+| **Codex CLI** | OpenAI terminal agent with ChatGPT sign-in | Local repo loop, `codex exec` for CI, skills/plugins, subagents, MCP, `/permissions` sandbox, dedicated `/review`. | Sign-in centered on ChatGPT accounts; extension ecosystem younger than Claude Code. |
+| **OpenCode** | Open-source terminal agent, BYO provider | OSS; official Grok subscription sign-in via `/connect` (xAI OAuth, incl. headless/remote); simple install. | Provider connections managed by you; smaller curated ecosystem. |
 | **Aider** | Open-source git-native pair programming | OSS, model-flexible, repo map, excellent git workflow, lint/test loop, scriptable. | Less "agent platform" out of the box, no native marketplace/subagent TUI experience like newer tools. |
+
+Cursor is no longer a separate competitor: it became the Grok Build desktop app on 2026-11-30 ([official announcement](https://grok.com/news/cursor-is-now-grok-build)). Comparison checked 2026-12-18 against official pages; ecosystems evolve fast.
 
 The short version:
 
-- Choose **Grok Build** when you want terminal-native multi-agent workflows and reusable agent capabilities.
+- Choose **Grok Build** (TUI) when you want terminal-native multi-agent workflows, reusable skills, and the built-in marketplace.
 - Choose **Claude Code** when you want the most battle-tested terminal coding agent ecosystem.
-- Choose **Cursor** when you want the agent inside your editor all day.
+- Choose **Codex CLI** when your team already works in the ChatGPT ecosystem.
+- Choose **OpenCode** when you want an open-source agent that accepts your Grok subscription.
 - Choose **Aider** when you want open-source, git-first, BYO-model coding assistance.
 
 ## Contributing
