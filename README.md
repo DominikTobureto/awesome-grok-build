@@ -11,7 +11,7 @@
   <img src="https://img.shields.io/badge/version-1.2.0-blue" alt="Version 1.2.0">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="MIT License"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs Welcome"></a>
-  <img src="https://img.shields.io/badge/made%20with-Grok%20Build-black" alt="Made with Grok Build">
+  <a href="https://grok.com/product/build"><img src="https://img.shields.io/badge/made%20with-Grok%20Build-black" alt="Made with Grok Build"></a>
   <a href="https://awesome.re"><img src="https://awesome.re/badge.svg" alt="Awesome"></a>
 </p>
 
