@@ -2,6 +2,9 @@
   "ignorePatterns": [
     {
       "pattern": "^https://github.com/DominikTobureto/awesome-grok-build"
+    },
+    {
+      "pattern": "^https://x\\.ai/"
     }
   ],
   "retryOn429": true,
