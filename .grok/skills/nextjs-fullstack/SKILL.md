@@ -1,7 +1,7 @@
 ---
 name: nextjs-fullstack
 description: Use for Next.js App Router, React Server Components, server actions, API routes, auth, database integration, caching, deployment, or full-stack product features.
-version: 1.0.0
+version: 1.0.1
 author: awesome-grok-build
 ---
 
@@ -31,6 +31,12 @@ Ship Next.js features with correct boundaries between server, client, data, and 
    - `npm run typecheck`
    - `npm run build`
    - project tests.
+
+## Human Approval
+
+- Before edits to auth/session handling, database schema or migrations, caching/revalidation strategy, or route deletion: present the plan (files, boundaries, risks) and wait for explicit approval.
+- Before changing public APIs or removing existing routes/components: confirm with the user first.
+- After edits, summarize the diff and verification results before committing; do not push without approval.
 
 ## Rules
 
