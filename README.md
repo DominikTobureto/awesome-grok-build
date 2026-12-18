@@ -1,10 +1,19 @@
 # Awesome Grok Build 🚀
 
-[![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
-[![Skills Validated](https://img.shields.io/badge/skills-validated-brightgreen.svg)](.github/workflows/skill-validate.yml)
-[![Made with Grok Build](https://img.shields.io/badge/made%20with-Grok%20Build-black)](https://grok.com/product/build)
+<p align="center">
+  <a href="https://github.com/DominikTobureto/awesome-grok-build/actions/workflows/skill-validate.yml">
+    <img src="https://github.com/DominikTobureto/awesome-grok-build/actions/workflows/skill-validate.yml/badge.svg" alt="Skill Validation">
+  </a>
+  <a href="https://github.com/DominikTobureto/awesome-grok-build/actions/workflows/markdown-check.yml">
+    <img src="https://github.com/DominikTobureto/awesome-grok-build/actions/workflows/markdown-check.yml/badge.svg" alt="Markdown Check">
+  </a>
+  <img src="https://img.shields.io/badge/skills-17-brightgreen" alt="17 skills">
+  <img src="https://img.shields.io/badge/version-1.2.0-blue" alt="Version 1.2.0">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="MIT License"></a>
+  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs Welcome"></a>
+  <a href="https://grok.com/product/build"><img src="https://img.shields.io/badge/made%20with-Grok%20Build-black" alt="Made with Grok Build"></a>
+  <a href="https://awesome.re"><img src="https://awesome.re/badge.svg" alt="Awesome"></a>
+</p>
 
 > A practical awesome list, starter kit, and skill library for xAI's Grok Build CLI.
 
