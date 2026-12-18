@@ -23,6 +23,12 @@ Grok Build is xAI's terminal-first coding agent for planning, editing, testing, 
 
 > Independent community project. Not affiliated with, endorsed by, or sponsored by xAI Corp. Grok and xAI are trademarks of their respective owners.
 
+## Demo
+
+![Installing this repo as a Grok Build plugin: repo, then 17 skills, then your agent](assets/awesome-grok-build.gif)
+
+*The skill bundle installs as a plugin: `grok plugin marketplace add` → `grok plugin install --trust` → all 17 skills load into your Grok Build agent. Commands and alternatives in [Quick Start](#quick-start).*
+
 ## Quick Start
 
 Install Grok Build:
